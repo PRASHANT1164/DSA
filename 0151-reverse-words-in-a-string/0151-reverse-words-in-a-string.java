@@ -66,18 +66,57 @@ class Solution {
 
         // OPTIMAL METHOD
 
-         String[] arr = s.trim().split("\\s+");
+        //  String[] arr = s.trim().split("\\s+");
 
-        StringBuilder sb = new StringBuilder();
+        // StringBuilder sb = new StringBuilder();
 
-        for (int i = arr.length - 1; i >= 0; i--) {
-            sb.append(arr[i]);
+        // for (int i = arr.length - 1; i >= 0; i--) {
+        //     sb.append(arr[i]);
 
-            if (i != 0) {
-                sb.append(" ");
+        //     if (i != 0) {
+        //         sb.append(" ");
+        //     }
+        // }
+
+        // return sb.toString();
+
+        // BETTER APPROACH
+
+
+
+
+       
+
+        StringBuilder sb = new StringBuilder(s.trim());
+        StringBuilder word = new StringBuilder();
+        StringBuilder ans = new StringBuilder();
+
+        sb.reverse();
+        System.out.println(sb);
+
+        for (int i = 0; i < sb.length(); i++) {
+
+            if (sb.charAt(i) != ' ') {
+                word.append(sb.charAt(i));
+
+            } else {
+
+                if (word.length() > 0) {
+                    ans.append(word.reverse());
+                    ans.append(' ');
+                    word.setLength(0);
+                }
             }
         }
 
-        return sb.toString();
+        // Process the last word
+        if (word.length() > 0) {
+            ans.append(word.reverse());
+        }
+
+        return ans.toString().trim();
+    
+
+        
     }
 }
