@@ -66,19 +66,19 @@ class Solution {
 
         // OPTIMAL METHOD
 
-        //  String[] arr = s.trim().split("\\s+");
+         String[] arr = s.trim().split("\\s+");
 
-        // StringBuilder sb = new StringBuilder();
+        StringBuilder sb = new StringBuilder();
 
-        // for (int i = arr.length - 1; i >= 0; i--) {
-        //     sb.append(arr[i]);
+        for (int i = arr.length - 1; i >= 0; i--) {
+            sb.append(arr[i]);
 
-        //     if (i != 0) {
-        //         sb.append(" ");
-        //     }
-        // }
+            if (i != 0) {
+                sb.append(" ");
+            }
+        }
 
-        // return sb.toString();
+        return sb.toString();
 
         // BETTER APPROACH
 
@@ -87,34 +87,34 @@ class Solution {
 
        
 
-        StringBuilder sb = new StringBuilder(s.trim());
-        StringBuilder word = new StringBuilder();
-        StringBuilder ans = new StringBuilder();
+        // StringBuilder sb = new StringBuilder(s.trim());
+        // StringBuilder word = new StringBuilder();
+        // StringBuilder ans = new StringBuilder();
 
-        sb.reverse();
-        System.out.println(sb);
+        // sb.reverse();
+        // System.out.println(sb);
 
-        for (int i = 0; i < sb.length(); i++) {
+        // for (int i = 0; i < sb.length(); i++) {
 
-            if (sb.charAt(i) != ' ') {
-                word.append(sb.charAt(i));
+        //     if (sb.charAt(i) != ' ') {
+        //         word.append(sb.charAt(i));
 
-            } else {
+        //     } else {
 
-                if (word.length() > 0) {
-                    ans.append(word.reverse());
-                    ans.append(' ');
-                    word.setLength(0);
-                }
-            }
-        }
+        //         if (word.length() > 0) {
+        //             ans.append(word.reverse());
+        //             ans.append(' ');
+        //             word.setLength(0);
+        //         }
+        //     }
+        // }
 
-        // Process the last word
-        if (word.length() > 0) {
-            ans.append(word.reverse());
-        }
+        // // Process the last word
+        // if (word.length() > 0) {
+        //     ans.append(word.reverse());
+        // }
 
-        return ans.toString().trim();
+        // return ans.toString().trim();
     
 
         
